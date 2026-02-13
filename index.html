@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GÜM - Gençlerin Ümraniyesi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@300;600;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1e40af;
+            --secondary: #fbbf24;
+            --accent: #10b981;
+            --bg: #ffffff;
+            --dark: #0f172a;
+            --light-gray: #f1f5f9;
+            --border-gray: #e2e8f0;
+        }
+
+        body { 
+            margin: 0; 
+            padding: 40px 0; 
+            background: #f8fafc; 
+            font-family: 'Inter', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 60px;
+        }
+
+        .slide {
+            width: 1280px;
+            height: 720px;
+            background: var(--bg);
+            border-radius: 24px;
+            box-shadow: 0 30px 60px -12px rgba(0,0,0,0.15);
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header {
+            padding: 30px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .gum-logo {
+            height: 80px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        .slide-title {
+            font-family: 'Urbanist', sans-serif;
+            font-size: 44px;
+            font-weight: 800;
+            color: var(--dark);
+        }
+
+        .content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            padding: 0 60px;
+            flex-grow: 1;
+        }
+
+        .visual-area {
+            background: #f8fafc;
+            border-radius: 20px;
+            border: 2px solid var(--border-gray);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .visual-area img.main-visual {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+
+        .vo-container {
+            background: var(--dark);
+            color: white;
+            padding: 25px 60px;
+            font-size: 20px;
+            line-height: 1.4;
+            font-weight: 400;
+            border-top: 5px solid var(--secondary);
+        }
+
+        .vo-container strong {
+            color: var(--secondary);
+            font-weight: 800;
+            margin-right: 12px;
+            text-transform: uppercase;
+        }
+
+        .info-area h3 {
+            font-family: 'Urbanist', sans-serif;
+            font-size: 30px;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .info-area p {
+            font-size: 19px;
+            line-height: 1.6;
+            color: #334155;
+            margin-bottom: 20px;
+        }
+
+        .features {
+            list-style: none;
+            padding: 0;
+            margin-top: 10px;
+        }
+
+        .features li {
+            font-size: 17px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 600;
+            color: #1e293b;
+        }
+
+        .features li i { color: var(--accent); font-size: 18px; }
+
+        .download-section {
+            width: 1200px;
+            background: white;
+            padding: 30px;
+            border-radius: 24px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            border: 1px solid var(--border-gray);
+        }
+
+        .download-btn {
+            text-decoration: none;
+            padding: 15px 25px;
+            border-radius: 12px;
+            font-weight: 800;
+            font-family: 'Urbanist', sans-serif;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-word { background: var(--primary); color: white; }
+        .btn-pdf { background: #dc2626; color: white; }
+        .btn-music { background: #cbd5e1; color: var(--dark); border: 1px solid #94a3b8; }
+
+        .download-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+        }
+
+        .intro-slide {
+            background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 100%);
+            color: white;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .intro-slide .gum-logo { height: 200px; margin-bottom: 20px; }
+        .intro-slide h1 { font-size: 80px; margin: 0; font-family: 'Urbanist'; font-weight: 800; }
+        
+        .badge {
+            background: var(--secondary);
+            color: var(--dark);
+            padding: 6px 20px;
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Giriş Slaytı -->
+<div class="slide intro-slide">
+    <div class="badge">PROJE TANITIMI</div>
+    <img src="https://raw.githubusercontent.com/algoritmikruya/g-m/refs/heads/main/GU%CC%88M%20LOGO.png" alt="GÜM Logo" class="gum-logo">
+    <h1>GENÇLERİN ÜMRANİYESİ</h1>
+    <div class="vo-container" style="position: absolute; bottom: 0; width: 100%; box-sizing: border-box;">
+        <strong>DIŞ SES:</strong> Burası senin şehrin, senin enerjin! Gençlerin Ümraniyesi’ne, yani GÜM’e hoş geldin!
+    </div>
+</div>
+
+<!-- Kütüphane Slaytı -->
+<div class="slide">
+    <div class="header">
+        <div class="slide-title">Millet Kütüphaneleri</div>
+        <img src="https://raw.githubusercontent.com/algoritmikruya/g-m/refs/heads/main/GU%CC%88M%20LOGO.png" alt="GÜM Logo" class="gum-logo">
+    </div>
+    <div class="content">
+        <div class="visual-area">
+            <img src="https://raw.githubusercontent.com/algoritmikruya/g-m/refs/heads/main/millet.ku%CC%88tu%CC%88phaneleri.png" alt="Millet Kütüphaneleri" class="main-visual">
+        </div>
+        <div class="info-area">
+            <h3>Doğru Bilgi, Güvenli Mekan</h3>
+            <p>Binlerce kitap ve yüzlerce okur kapasitesiyle hizmet veren kütüphanelerimizde; gençlerimiz doğruları doğru yerde öğreniyor, huzur ve güven içinde geleceklerine odaklanıyor.</p>
+            <ul class="features">
+                <li><i class="fa-solid fa-square-check"></i> Sessiz Çalışma Odaları</li>
+                <li><i class="fa-solid fa-square-check"></i> Yenilenen Zengin İçerikler</li>
+                <li><i class="fa-solid fa-square-check"></i> Çay, Kahve & İkramlarla Ev Konforu</li>
+            </ul>
+        </div>
+    </div>
+    <div class="vo-container">
+        <strong>DIŞ SES:</strong> Gençlerimiz doğruları doğru yerde öğrenmeyi sever. Binlerce kitap ve ikramlarımızla kütüphanelerimizde kendinizi evinizde gibi hissedeceksiniz.
+    </div>
+</div>
+
+<!-- Destek Slaytı -->
+<div class="slide">
+    <div class="header">
+        <div class="slide-title">Geleceğe Yatırım</div>
+        <img src="https://raw.githubusercontent.com/algoritmikruya/g-m/refs/heads/main/GU%CC%88M%20LOGO.png" alt="GÜM Logo" class="gum-logo">
+    </div>
+    <div class="content">
+        <div class="visual-area">
+            <img src="https://raw.githubusercontent.com/algoritmikruya/g-m/refs/heads/main/destek.paketleri.png" alt="Destek Paketleri" class="main-visual">
+        </div>
+        <div class="info-area">
+            <h3>Eğitimde Yanınızdayız</h3>
+            <p>Eğitim yolculuğunda da gençlerimizin yanındayız. Burslardan teknolojik desteğe, sıcak bir öğle yemeğinden üniversite hediyesine kadar tüm imkanlarımızla gençlerimizin geleceğini, birlikte inşa ediyoruz.</p>
+            <ul class="features">
+                <li><i class="fa-solid fa-utensils"></i> Öğrenci Lokantası</li>
+                <li><i class="fa-solid fa-wallet"></i> Aylık 750 TL Eğitim Bursu</li>
+                <li><i class="fa-solid fa-laptop"></i> Tablet ve Bilgisayar Desteği</li>
+                <li><i class="fa-solid fa-graduation-cap"></i> Her Öğrenciye 7000 TL Eğitim Desteği</li>
+            </ul>
+        </div>
+    </div>
+    <div class="vo-container">
+        <strong>DIŞ SES:</strong> Eğitim yolculuğunda tüm imkanlarımızla yanınızdayız. Burslarımız ve destek paketlerimizle geleceği birlikte kuruyoruz.
+    </div>
+</div>
+
+<!-- Final Slaytı -->
+<div class="slide intro-slide" style="background: var(--dark);">
+    <img src="https://raw.githubusercontent.com/algoritmikruya/g-m/refs/heads/main/GU%CC%88M%20LOGO.png" alt="GÜM Logo" class="gum-logo">
+    <h2 style="font-size: 50px; color: var(--secondary);">Seninle Daha Güzel...</h2>
+    <h1 style="font-size: 60px;">GÜM: GENÇLERİN ÜMRANİYESİ</h1>
+    <div class="vo-container" style="position: absolute; bottom: 0; width: 100%; box-sizing: border-box;">
+        <strong>DIŞ SES:</strong> Geliştiren, destekleyen ve her zaman yanında olan belediyen. Ümraniye’de yaşamak seninle güzel!
+    </div>
+</div>
+
+<!-- İndirme ve Medya Bölümü -->
+<div class="download-section">
+    <a href="https://drive.google.com/uc?export=download&id=1E2jGJXq0S80e4YD32ZqBJpiaIrWm3JT3" class="download-btn btn-word">
+        <i class="fa-solid fa-file-word"></i> SENARYO
+    </a>
+
+    <a href="https://drive.google.com/file/d/13jLwjaSTES7JlWMgPDIe7gVjQhJtANVs/view?usp=sharing" target="_blank" class="download-btn btn-pdf">
+        <i class="fa-solid fa-file-pdf"></i> STORYBOARD
+    </a>
+
+    <!-- Müzik Butonu -->
+    <button id="musicToggleBtn" onclick="handleMusic()" class="download-btn btn-music">
+        <i id="musicIcon" class="fa-solid fa-headphones"></i>
+        <span id="musicText">MÜZİK</span>
+    </button>
+    
+    <!-- Doğru GitHub Raw Linki -->
+    <audio id="bgMusic" preload="auto">
+        <source src="https://raw.githubusercontent.com/algoritmikruya/g-m/main/gum.song.MP3" type="audio/mpeg">
+    </audio>
+</div>
+
+<script>
+    const music = document.getElementById('bgMusic');
+    const icon = document.getElementById('musicIcon');
+    const text = document.getElementById('musicText');
+    let isPlaying = false;
+
+    function handleMusic() {
+        if (!isPlaying) {
+            music.play().then(() => {
+                isPlaying = true;
+                icon.className = 'fa-solid fa-pause';
+                text.innerText = 'DURDUR';
+            }).catch(e => {
+                console.error("Hata:", e);
+                alert("Müzik çalınamadı. GitHub raw linki henüz aktif olmamış olabilir, lütfen birkaç saniye sonra tekrar deneyin.");
+            });
+        } else {
+            music.pause();
+            isPlaying = false;
+            icon.className = 'fa-solid fa-headphones';
+            text.innerText = 'MÜZİK';
+        }
+    }
+</script>
+
+</body>
+</html>
